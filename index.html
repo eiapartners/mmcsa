@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMC Construction KSA | Civil, Commercial Real Estate, Landscaping &amp; Urbanism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #070B12;
+      --bg-secondary: #0C121D;
+      --bg-card: #111927;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(232, 119, 26, 0.42);
+      --border-steel: rgba(59, 102, 148, 0.45);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --brand-steel: #3B6694;
+      --brand-steel-dark: #1E3A5A;
+      --brand-orange: #E8771A;
+      --brand-orange-light: #F58E36;
+      --brand-orange-deep: #B85609;
+      --accent-amber: #F09843;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Subtle Architectural Grid Background */
+    .grid-bg {
+      background-size: 64px 64px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Fixed Institutional Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(7, 11, 18, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .brand-mo {
+      color: #6B9AC9;
+    }
+
+    .brand-mac {
+      color: var(--brand-orange);
+    }
+
+    .brand-sub {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #CBD5E1;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.25rem;
+      border: 1px solid var(--border-accent);
+      background: rgba(232, 119, 26, 0.14);
+      color: #FFFFFF !important;
+      border-radius: 2px;
+      font-size: 0.825rem !important;
+      letter-spacing: 0.03em;
+      transition: all 0.25s ease !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--brand-orange);
+      border-color: var(--brand-orange-light);
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 7.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--brand-orange-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background-color: var(--brand-orange);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #FFFFFF;
+      max-width: 860px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-lead {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 750px;
+      font-weight: 300;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 94vh;
+      display: flex;
+      align-items: center;
+      padding-top: 9rem;
+      padding-bottom: 5rem;
+      background: 
+        radial-gradient(circle at 82% 24%, rgba(232, 119, 26, 0.18) 0%, transparent 46%),
+        radial-gradient(circle at 18% 78%, rgba(59, 102, 148, 0.28) 0%, transparent 52%),
+        var(--bg-primary);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 920px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.55rem, 4.7vw, 4.3rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin-bottom: 1.75rem;
+      color: #FFFFFF;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #FFFFFF 28%, #F58E36 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-orange-deep) 100%);
+      color: #FFFFFF;
+      padding: 0.95rem 2rem;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 2px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(232, 119, 26, 0.34);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #FFFFFF;
+      padding: 0.95rem 2rem;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--border-steel);
+      border-radius: 2px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(232, 119, 26, 0.55);
+      background: rgba(59, 102, 148, 0.12);
+    }
+
+    /* Key Metrics Strip */
+    .metrics-strip {
+      background: var(--bg-secondary);
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .metric-item {
+      border-left: 2px solid var(--brand-orange);
+      padding-left: 1.5rem;
+    }
+
+    .metric-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.15rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.15;
+      margin-bottom: 0.45rem;
+    }
+
+    .metric-caption {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Core Capabilities Grid */
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-top: 3.5rem;
+    }
+
+    .division-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .division-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+    }
+
+    .division-index {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--brand-orange-light);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.25rem;
+    }
+
+    .division-card h3 {
+      font-size: 1.35rem;
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .division-card p {
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .control-tag-list {
+      list-style: none;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.25rem;
+    }
+
+    .control-tag-list li {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      padding: 0.3rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .control-tag-list li::before {
+      content: "▪";
+      color: var(--brand-orange);
+      font-size: 0.85rem;
+    }
+
+    /* Technical Scope Matrix Table */
+    .matrix-wrapper {
+      margin-top: 4rem;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      background: var(--bg-secondary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(59, 102, 148, 0.14);
+      padding: 1.15rem 1.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--brand-orange-light);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    td {
+      padding: 1.25rem 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    td:first-child {
+      color: #FFFFFF;
+      font-weight: 500;
+      width: 26%;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Support Pillars */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .support-box {
+      padding: 2rem;
+      border-top: 2px solid var(--brand-orange);
+      background: linear-gradient(180deg, rgba(17, 25, 39, 0.9) 0%, rgba(12, 18, 29, 0.45) 100%);
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 2px;
+    }
+
+    .support-box h3 {
+      font-size: 1.2rem;
+      color: #FFFFFF;
+      margin-bottom: 0.85rem;
+    }
+
+    .support-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Execution Methodology Timeline */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .phase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      padding: 2rem 1.75rem;
+      position: relative;
+    }
+
+    .phase-step {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      background: var(--brand-orange);
+      padding: 0.25rem 0.65rem;
+      border-radius: 2px;
+      margin-bottom: 1.25rem;
+    }
+
+    .phase-card h4 {
+      font-size: 1.1rem;
+      color: #FFFFFF;
+      margin-bottom: 0.85rem;
+    }
+
+    .phase-card p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* Fleet & Resource Readiness */
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+      margin-top: 3.5rem;
+    }
+
+    .fleet-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .fleet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+    }
+
+    .fleet-header h4 {
+      font-size: 1.05rem;
+      color: #FFFFFF;
+    }
+
+    .fleet-badge {
+      font-size: 0.72rem;
+      color: var(--brand-orange-light);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Governance & ESHS */
+    .governance-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3.5rem;
+      align-items: start;
+    }
+
+    .role-list {
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      background: var(--bg-card);
+    }
+
+    .role-item {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .role-item:last-child {
+      border-bottom: none;
+    }
+
+    .role-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 0.25rem;
+    }
+
+    .role-mandate {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .eshs-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      padding: 2.25rem;
+    }
+
+    .iso-badges {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 1.25rem 0 1.75rem;
+    }
+
+    .iso-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--border-accent);
+      background: rgba(232, 119, 26, 0.14);
+      color: #FFFFFF;
+      border-radius: 2px;
+    }
+
+    .compliance-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.5rem;
+    }
+
+    .compliance-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding-left: 1rem;
+      border-left: 2px solid var(--brand-steel);
+    }
+
+    .compliance-list strong {
+      font-size: 0.92rem;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .compliance-list span {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Institutional Footer */
+    footer {
+      background: #04070D;
+      padding: 5.5rem 0 3rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .footer-heading {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--brand-orange-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-detail {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-detail strong {
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Scroll Reveal Animation (Fallback safe) */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .js-animate .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+
+    .js-animate .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid, .governance-layout, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .divisions-grid, .support-grid, .phases-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .divisions-grid, .support-grid, .phases-grid, .fleet-grid, .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 5rem 0;
+      }
+    }
+  </style>
+</head>
+<body class="grid-bg">
+
+  <!-- Fixed Institutional Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand-lockup">
+        <!-- Custom Inline SVG Mark modeled on MMC Construction KSA Logo (Beveled Steel-Blue & Construction-Orange "M" + Bulldozer on Datum Line) -->
+        <svg width="50" height="40" viewBox="0 0 150 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MMC Construction KSA Emblem">
+          <defs>
+            <linearGradient id="mmcSteel" x1="16" y1="14" x2="88" y2="94" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4A77A8"/>
+              <stop offset="55%" stop-color="#2C4B6E"/>
+              <stop offset="100%" stop-color="#1B314B"/>
+            </linearGradient>
+            <linearGradient id="mmcOrange" x1="56" y1="14" x2="112" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F58E36"/>
+              <stop offset="100%" stop-color="#C85E0C"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Construction-Orange Upper Bevel & Right Serif of "M" -->
+          <path d="M44 14L66 40L88 14H112V22L104 25V62L95 54V22L88 22L66 49L44 22V14Z" fill="url(#mmcOrange)"/>
+
+          <!-- Beveled Steel-Blue Main Structural "M" -->
+          <path d="M16 14H44L66 42L88 14H95V52H83V34L66 56L41 26V92H24V24L16 21V14Z" fill="url(#mmcSteel)"/>
+          <!-- Left Pillar Highlight Bevel -->
+          <rect x="27" y="20" width="3.5" height="68" fill="#8FB8E3" opacity="0.65"/>
+
+          <!-- Stylized Bulldozer Silhouette on Right Datum -->
+          <!-- Cab & Engine Hood -->
+          <path d="M84 56H104L107 68H124V82H78V68H82L84 56Z" fill="#E8771A" stroke="#1B314B" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Cab Window Cutout -->
+          <polygon points="87,59 94,59 94,67 85,67" fill="#070B12"/>
+          <polygon points="96,59 102,59 104,67 96,67" fill="#070B12"/>
+          <!-- Exhaust Stack -->
+          <path d="M113 56V49L116 47" stroke="#4A77A8" stroke-width="3" stroke-linecap="round"/>
+          <!-- Track Assembly & Wheels -->
+          <rect x="74" y="81" width="52" height="11" rx="5.5" fill="#1B314B" stroke="#4A77A8" stroke-width="2"/>
+          <circle cx="80" cy="86.5" r="3.5" fill="#E2E8F0"/>
+          <circle cx="120" cy="86.5" r="3.5" fill="#E2E8F0"/>
+          <line x1="86" y1="86.5" x2="114" y2="86.5" stroke="#E8771A" stroke-width="2.5"/>
+          <!-- Front Dozer Blade & Push Arm -->
+          <path d="M116 76L129 81" stroke="#4A77A8" stroke-width="3"/>
+          <path d="M128 64C133 72 135 83 139 92H131C127 84 126 73 125 64H128Z" fill="#E8771A" stroke="#1B314B" stroke-width="2"/>
+
+          <!-- Horizontal Datum Line -->
+          <line x1="12" y1="94" x2="140" y2="94" stroke="#3B6694" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-name">
+            <span class="brand-mo">MM</span><span class="brand-mac">C</span>
+          </div>
+          <span class="brand-sub">Construction KSA</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#capabilities">Core Divisions</a>
+        <a href="#urbanism">Urbanism &amp; Landscaping</a>
+        <a href="#methodology">Delivery Methodology</a>
+        <a href="#governance">Governance &amp; HSE</a>
+        <a href="#capabilities" class="nav-cta">Capabilities &amp; Scope</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="reveal">
+          <div class="section-kicker">Kingdom of Saudi Arabia • Civil &amp; Urban Development</div>
+          <h1><span>Civil &amp; Commercial Real Estate, Landscaping,</span> and Urbanism Civil Works.</h1>
+          <p class="hero-desc">
+            MMC Construction KSA delivers integrated civil engineering, commercial real estate developments, master-planned urbanism infrastructure, and architectural landscaping across the Kingdom of Saudi Arabia under disciplined quality and ESHS governance.
+          </p>
+          <div class="hero-actions">
+            <a href="#capabilities" class="btn-primary">Explore Core Divisions</a>
+            <a href="#urbanism" class="btn-secondary">Urbanism &amp; Public Realm</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Institutional Performance Indicators Strip -->
+  <div class="metrics-strip">
+    <div class="container">
+      <div class="metrics-grid reveal">
+        <div class="metric-item">
+          <div class="metric-num">Turnkey</div>
+          <div class="metric-caption">Delivery Across Commercial &amp; Urban Realms</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">ISO</div>
+          <div class="metric-caption">45001 &amp; 14001 Aligned Integrated Management</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">End-to-End</div>
+          <div class="metric-caption">Earthworks &amp; Master-Planned Infrastructure</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">Zero-Harm</div>
+          <div class="metric-caption">ESHS Field Discipline &amp; Stop-Work Governance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 Corporate Overview & Strategic Focus -->
+  <section id="overview">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">01 / Corporate Overview &amp; Strategic Focus</div>
+        <h2 class="section-title">Integrated real estate construction, urban infrastructure, and public realm execution.</h2>
+        <p class="section-lead">
+          Operating across the Kingdom of Saudi Arabia, MMC Construction KSA bridges heavy civil site preparation with commercial building construction, urban streetscape engineering, and sustainable architectural landscaping for master-planned communities and commercial destinations.
+        </p>
+      </div>
+
+      <div class="support-grid reveal">
+        <div class="support-box">
+          <h3>Commercial Real Estate Delivery</h3>
+          <p>Turnkey structural and architectural execution of retail destinations, mixed-use commercial hubs, administrative buildings, and hospitality assets built to rigorous quality standards.</p>
+        </div>
+        <div class="support-box">
+          <h3>Urbanism &amp; Masterplan Civil Works</h3>
+          <p>Complete horizontal infrastructure including urban arterial and collector roads, pedestrian boulevards, roundabouts, stormwater drainage, utility corridors, and street lighting.</p>
+        </div>
+        <div class="support-box">
+          <h3>Architectural Landscaping &amp; Public Realm</h3>
+          <p>Cohesive hardscape plazas, waterfront promenades, community parks, native arid-climate softscaping, and automated Treated Sewage Effluent (TSE) irrigation networks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Core Construction Divisions & Technical Scope Matrix -->
+  <section id="capabilities">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">02 / Core Construction Divisions</div>
+        <h2 class="section-title">Multi-disciplinary capabilities across commercial structures, urbanism, and landscapes.</h2>
+        <p class="section-lead">
+          Executed through self-performed earthmoving plant, reinforced concrete and structural teams, and specialized urban realm finishing crews.
+        </p>
+      </div>
+
+      <div class="divisions-grid reveal">
+        <div class="division-card">
+          <div>
+            <div class="division-index">DIVISION 2.1</div>
+            <h3>Civil &amp; Commercial Real Estate Construction</h3>
+            <p>Commercial complexes, mixed-use developments, retail hubs, and administrative buildings delivered from deep foundations and reinforced concrete frames through structural steel, building envelopes, and turnkey MEP fit-outs.</p>
+          </div>
+          <ul class="control-tag-list">
+            <li>Substructure foundations, post-tensioned slabs &amp; structural frames</li>
+            <li>Architectural facades, glazing &amp; high-specification interiors</li>
+            <li>Integrated HVAC, electrical switchgear &amp; fire-life safety MEP</li>
+          </ul>
+        </div>
+
+        <div class="division-card">
+          <div>
+            <div class="division-index">DIVISION 2.2</div>
+            <h3>Urbanism Civil Works &amp; Master-Planned Infrastructure</h3>
+            <p>Urban streetscapes, arterial and collector roads, roundabouts, pedestrian boulevards, stormwater drainage networks, underground utility corridors, precast kerbing, and architectural public lighting.</p>
+          </div>
+          <ul class="control-tag-list">
+            <li>Traffic-calmed urban corridors &amp; barrier-free intersections</li>
+            <li>Stormwater attenuation, catch basins &amp; multi-utility duct banks</li>
+            <li>Smart street lighting, wayfinding signage &amp; road markings</li>
+          </ul>
+        </div>
+
+        <div class="division-card">
+          <div>
+            <div class="division-index">DIVISION 2.3</div>
+            <h3>Hardscape, Softscape &amp; Architectural Landscaping</h3>
+            <p>Civic plazas, waterfront promenades, neighborhood parks, desert-adapted softscaping, automated drip irrigation networks, natural stone paving, retaining walls, and shaded street furniture.</p>
+          </div>
+          <ul class="control-tag-list">
+            <li>Granite, basalt &amp; interlocking architectural paving assemblies</li>
+            <li>Native drought-tolerant trees, palms &amp; soil stabilization</li>
+            <li>Automated moisture-controlled drip &amp; TSE irrigation systems</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Technical Scope & Quality Control Matrix Table -->
+      <div class="matrix-wrapper reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Construction Discipline</th>
+              <th>Core Technical Scope</th>
+              <th>Key Quality &amp; Field Controls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bulk Earthworks &amp; Site Grading</td>
+              <td>Masterplan plot clearing, cut-and-fill balancing, rock excavation, subgrade stabilization, and engineered embankment compaction.</td>
+              <td>Sworn Land Surveyor (SLS) digital terrain modeling, nuclear density testing, and dust suppression controls.</td>
+            </tr>
+            <tr>
+              <td>Commercial &amp; Mixed-Use Buildings</td>
+              <td>Commercial centers, retail plazas, office buildings, reinforced concrete superstructures, structural steel, cladding, and MEP.</td>
+              <td>Shop drawing approvals, concrete cube compressive testing, certified welding/bolting, and commissioning ITPs.</td>
+            </tr>
+            <tr>
+              <td>Urbanism &amp; Streetscape Civil Works</td>
+              <td>Urban roadways, roundabouts, pedestrian boulevards, cycle tracks, precast kerbs, tactile paving, and street lighting.</td>
+              <td>Approved Traffic Management Plans (TMPs), Marshall asphalt checks, ADA/accessibility compliance, and lux testing.</td>
+            </tr>
+            <tr>
+              <td>Hardscape &amp; Softscape Landscaping</td>
+              <td>Civic plazas, promenades, parks, stone masonry, retaining walls, shade canopies, water features, and arid-zone planting.</td>
+              <td>Mock-up panel sign-offs, slip-resistance &amp; joint tolerances, agronomic soil testing, and phytosanitary nursery checks.</td>
+            </tr>
+            <tr>
+              <td>Urban Utilities &amp; Irrigation Systems</td>
+              <td>Stormwater drainage networks, potable water, sewerage, telecom/LV duct banks, TSE mains, and automated drip irrigation.</td>
+              <td>Trench shoring (&gt;1.2m), utility clearance permits, calibrated hydrostatic pressure testing, and zone flow balancing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Integrated Site & Urban Realm Execution -->
+  <section id="urbanism">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">03 / Urbanism &amp; Landscape Integration</div>
+        <h2 class="section-title">Coordinated execution from mass earthworks to finished public realms.</h2>
+        <p class="section-lead">
+          Eliminating interface gaps between heavy civil grading, underground utility networks, vertical real estate structures, and final streetscape aesthetics.
+        </p>
+      </div>
+
+      <div class="support-grid reveal">
+        <div class="support-box">
+          <h3>Mass Earthworks &amp; Site Preparation</h3>
+          <p>Precision grading, cut-and-fill earthmoving balancing, subgrade stabilization, and infrastructure plot readiness engineered for large-scale real estate masterplans and commercial zones.</p>
+        </div>
+        <div class="support-box">
+          <h3>Architectural Hardscape &amp; Public Realm Finishing</h3>
+          <p>Craftsmanship-driven installation of natural stone plazas, interlocking pavers, architectural retaining walls, water features, amphitheaters, and shaded pedestrian corridors.</p>
+        </div>
+        <div class="support-box">
+          <h3>Sustainable Irrigation &amp; Green Infrastructure</h3>
+          <p>Treated Sewage Effluent (TSE) transmission mains, smart weather- and moisture-controlled drip irrigation zones, engineered soil amendment, and native arid-climate planting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Phased Project Delivery & Fleet Readiness -->
+  <section id="methodology">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">04 / Phased Project Delivery &amp; Fleet Readiness</div>
+        <h2 class="section-title">Milestone-driven execution backed by owned heavy plant &amp; finishing equipment.</h2>
+      </div>
+
+      <div class="phases-grid reveal">
+        <div class="phase-card">
+          <span class="phase-step">Phase 01</span>
+          <h4>Masterplan Survey &amp; Mobilization</h4>
+          <p>Site boundary establishment, baseline topographic surveys, SLS control networks, utility clearance registers, and site-specific Contractor ESMP approvals.</p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-step">Phase 02</span>
+          <h4>Value Engineering &amp; Shop Drawings</h4>
+          <p>Coordination of BIM/CAD composite utility layouts, structural and architectural shop drawings, hardscape material mock-ups, JHAs, and activity-specific ITPs.</p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-step">Phase 03</span>
+          <h4>Civil, Structural &amp; Landscape Execution</h4>
+          <p>Synchronized work-front execution across bulk grading, underground utilities, building superstructures, streetscape paving, and softscape planting.</p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-step">Phase 04</span>
+          <h4>Testing, Commissioning &amp; Handover</h4>
+          <p>Hydrostatic pipe testing, irrigation zone commissioning, MEP and street lighting trials, as-built geodetic packages, and formal client handover.</p>
+        </div>
+      </div>
+
+      <div class="fleet-grid reveal">
+        <div class="fleet-card">
+          <div class="fleet-header">
+            <h4>Earthmoving &amp; Grading Plant</h4>
+            <span class="fleet-badge">Daily Pre-Use Checklists</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">Bulldozers, hydraulic excavators, wheel loaders, GPS-guided motor graders, articulated haulers, and dust-suppression water tankers maintained under scheduled servicing.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-header">
+            <h4>Concrete &amp; Structural Lifting Fleet</h4>
+            <span class="fleet-badge">3rd-Party Load Certified</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">Mobile cranes, Hi-ab boom trucks, telehandlers, modular engineered formwork systems, concrete placing equipment, and certified rigging tackle.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-header">
+            <h4>Urban Paving &amp; Compaction Equipment</h4>
+            <span class="fleet-badge">Streetscape Precision</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">Asphalt pavers, tandem vibratory rollers, pneumatic tire rollers, plate compactors, kerb-extruding machines, and precision stone-cutting workstations.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-header">
+            <h4>Surveying &amp; Irrigation Testing Gear</h4>
+            <span class="fleet-badge">Valid Calibration Certs</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">GNSS RTK rovers, robotic total stations, laser grading levels, calibrated hydrostatic pressure gauges, soil moisture/salinity meters, and multi-gas detectors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Governance, Functional Structure & ESHS Standards -->
+  <section id="governance">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">05 / Governance, Functional Structure &amp; ESHS</div>
+        <h2 class="section-title">Credentialed engineering leadership and disciplined field governance.</h2>
+        <p class="section-lead">
+          Every development is managed through dedicated functional units enforcing quality assurance, environmental stewardship, and universal Stop-Work Authority.
+        </p>
+      </div>
+
+      <div class="governance-layout reveal">
+        <!-- Institutional Roles (No Individual Names) -->
+        <div class="role-list">
+          <div class="role-item">
+            <div class="role-title">Executive &amp; Commercial Governance</div>
+            <div class="role-mandate">Strategic resource allocation, statutory compliance, contract administration, and corporate ESHS policy oversight.</div>
+          </div>
+          <div class="role-item">
+            <div class="role-title">Real Estate &amp; Civil Project Management Office</div>
+            <div class="role-mandate">Senior engineering leadership overseeing FIDIC/EPC commercial developments, masterplan scheduling, and interface coordination.</div>
+          </div>
+          <div class="role-item">
+            <div class="role-title">Urbanism &amp; Landscape Engineering Unit</div>
+            <div class="role-mandate">Civil, architectural, and agronomic specialists managing streetscape geometry, hardscape detailing, softscaping, and TSE irrigation design.</div>
+          </div>
+          <div class="role-item">
+            <div class="role-title">QA/QC &amp; Geodetic Survey Department</div>
+            <div class="role-mandate">Sworn Land Surveyors (SLS) and quality engineers enforcing ITP hold-points, laboratory material testing, and as-built documentation.</div>
+          </div>
+          <div class="role-item">
+            <div class="role-title">HSE &amp; Environmental Safeguards Unit</div>
+            <div class="role-mandate">Lead auditors and field safety officers enforcing Permit-to-Work (PTW) controls, environmental waste tracking, and Stop-Work Authority.</div>
+          </div>
+        </div>
+
+        <!-- Integrated Management System Panel -->
+        <div class="eshs-panel">
+          <h3 style="color:#FFFFFF; font-size:1.3rem;">Integrated Management System (IMS)</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:0.5rem;">
+            Structured around international occupational health, environmental, and quality frameworks with zero-tolerance compliance and proactive community and environmental safeguards.
+          </p>
+          <div class="iso-badges">
+            <span class="iso-pill">ISO 45001:2018 OH&amp;S</span>
+            <span class="iso-pill">ISO 14001:2015 ENV</span>
+            <span class="iso-pill">ISO 9001:2015 QMS</span>
+          </div>
+
+          <ul class="compliance-list">
+            <li>
+              <strong>Universal Stop-Work Authority</strong>
+              <span>Every engineer, operator, and technician holds the explicit duty to halt any unsafe activity without reprisal.</span>
+            </li>
+            <li>
+              <strong>Environmental &amp; Resource Stewardship</strong>
+              <span>Dust suppression, water-efficient TSE irrigation engineering, hydrocarbon spill containment, and licensed construction waste segregation.</span>
+            </li>
+            <li>
+              <strong>Strict Quality Hold-Point Governance</strong>
+              <span>Mandatory Inspection and Test Plan (ITP) sign-offs across earthworks compaction, structural concrete, utility hydro-testing, and public realm finishes.</span>
+            </li>
+            <li>
+              <strong>Ethical &amp; Statutory Integrity</strong>
+              <span>Full adherence to Saudi building codes, municipal urbanism guidelines, and anti-bribery/anti-corruption corporate standards.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Institutional Footer -->
+  <footer id="corporate-profile">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-lockup" style="margin-bottom:1.25rem;">
+            <svg width="46" height="36" viewBox="0 0 150 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MMC Construction KSA Emblem">
+              <path d="M44 14L66 40L88 14H112V22L104 25V62L95 54V22L88 22L66 49L44 22V14Z" fill="#E8771A"/>
+              <path d="M16 14H44L66 42L88 14H95V52H83V34L66 56L41 26V92H24V24L16 21V14Z" fill="#3B6694"/>
+              <path d="M84 56H104L107 68H124V82H78V68H82L84 56Z" fill="#E8771A"/>
+              <rect x="74" y="81" width="52" height="11" rx="5.5" fill="#1B314B" stroke="#4A77A8" stroke-width="2"/>
+              <path d="M128 64C133 72 135 83 139 92H131C127 84 126 73 125 64H128Z" fill="#E8771A"/>
+              <line x1="12" y1="94" x2="140" y2="94" stroke="#3B6694" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            <div class="brand-text">
+              <div class="brand-name">
+                <span class="brand-mo">MM</span><span class="brand-mac">C</span>
+              </div>
+              <span class="brand-sub">Construction KSA</span>
+            </div>
+          </div>
+          <p class="footer-detail">
+            MMC Construction KSA delivers civil and commercial real estate construction, master-planned urbanism infrastructure, and architectural landscaping across the Kingdom of Saudi Arabia.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Institutional Standing</div>
+          <p class="footer-detail"><strong>Core Disciplines:</strong> Civil &amp; Commercial Real Estate, Landscaping &amp; Urbanism Civil Works</p>
+          <p class="footer-detail"><strong>Operating Jurisdiction:</strong> Kingdom of Saudi Arabia</p>
+          <p class="footer-detail"><strong>Management Standards:</strong> ISO 45001:2018, ISO 14001:2015 &amp; ISO 9001:2015 Aligned IMS</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MMC Construction KSA. All Rights Reserved.</span>
+        <span>Civil, Commercial Real Estate &amp; Urbanism Infrastructure • Kingdom of Saudi Arabia</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Smooth Scroll Reveal Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.body.classList.add("js-animate");
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.12 });
+
+      reveals.forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
